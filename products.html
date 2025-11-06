@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medicines | Corner Pharmacy Limited</title>
+    <meta name="description" content="Browse medicines at Corner Pharmacy Limited. Search, filter by category, and order on WhatsApp." />
+
+    <link rel="icon" href="corner pharmacy.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <img src="corner pharmacy.jpg" alt="Corner Pharmacy Limited logo" class="logo" />
+          <div class="brand-text">
+            <strong>Corner Pharmacy Limited</strong>
+            <span>Medicines Catalogue</span>
+          </div>
+        </div>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html#health-tips" class="contact-item">Health Tips</a>
+          <a href="products.html" class="contact-item" aria-current="page">Products</a>
+        </nav>
+        <nav class="contact-bar" aria-label="Top links">
+          <a class="contact-item" href="index.html#products">Home</a>
+          <a class="contact-item" href="tel:+254721868932">0721 868 932</a>
+          <a class="contact-item" href="mailto:cornerpharmacy@gmail.com">Email</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="products" id="products">
+        <div class="container">
+          <div class="section-head">
+            <h1 class="section-title">All Medicines</h1>
+            <p>Search and filter, then order instantly on WhatsApp.</p>
+          </div>
+
+          <div class="filters">
+            <input id="search" type="search" placeholder="Search medicine... (e.g., Paracetamol)" aria-label="Search products" />
+            <select id="category" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+              <option value="Pain Relief">Pain Relief</option>
+              <option value="Antibiotics">Antibiotics</option>
+              <option value="Baby Care">Baby Care</option>
+              <option value="Supplements">Supplements</option>
+            </select>
+            <button class="btn btn-outline" id="clearFilters" type="button">Clear</button>
+          </div>
+
+          <div id="productGrid" class="product-grid" aria-live="polite"></div>
+
+          <div class="upload-actions" style="margin-top:1rem">
+            <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/254721868932?text=Hi%20Corner%20Pharmacy%2C%20I%20would%20like%20to%20order%20medicine.">Order via WhatsApp</a>
+            <a class="btn btn-ghost" href="index.html#products">Back to Home</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>Corner Pharmacy Limited</h3>
+          <p>Corner Plaza Westlands, Next to Slush<br/>Nairobi, Kenya</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>
+            <a href="tel:+254721868932">0721 868 932</a><br />
+            <a href="mailto:cornerpharmacy@gmail.com">cornerpharmacy@gmail.com</a>
+          </p>
+          <p>
+            <a href="index.html#location">View on Map</a>
+          </p>
+        </div>
+        <div>
+          <h4>Follow</h4>
+          <p>
+            <a href="https://www.facebook.com/p/Corner-Pharmacy-LTD-100066616191856/" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
+          </p>
+        </div>
+      </div>
+      <div class="subfooter">
+        <div class="container">
+          <small>© 2025 Corner Pharmacy Limited. All Rights Reserved.</small>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/app.js" defer></script>
+  </body>
+</html>
