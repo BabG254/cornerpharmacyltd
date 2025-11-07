@@ -186,4 +186,80 @@ document.addEventListener('DOMContentLoaded', () => {
   initPopular();
   initUpload();
   initAnimateOnScroll();
+  initMobileMenu();
 });
+
+// Mobile Menu
+function initMobileMenu() {
+  const toggle = document.getElementById('navToggle');
+  const menu = document.getElementById('mobileMenu');
+  const panel = menu ? menu.querySelector('.mobile-menu-inner') : null;
+  const main = document.querySelector('main');
+  const footer = document.querySelector('footer.site-footer');
+  if (!toggle || !menu) return;
+  let lastFocused;
+  function open() {
+    menu.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    lastFocused = document.activeElement;
+    panel && panel.focus();
+    trapFocus();
+    // Inert the background for screen readers and clicks
+    if (main) { main.setAttribute('aria-hidden', 'true'); main.setAttribute('inert', ''); }
+    if (footer) { footer.setAttribute('aria-hidden', 'true'); footer.setAttribute('inert', ''); }
+  }
+  function close() {
+    menu.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    releaseTrap();
+    lastFocused && lastFocused.focus();
+    if (main) { main.removeAttribute('aria-hidden'); main.removeAttribute('inert'); }
+    if (footer) { footer.removeAttribute('aria-hidden'); footer.removeAttribute('inert'); }
+  }
+  toggle.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    expanded ? close() : open();
+  });
+  menu.addEventListener('click', (e) => {
+    if (e.target === menu) close();
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+  });
+
+  // Close menu if resizing to desktop
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 981 && toggle.getAttribute('aria-expanded') === 'true') {
+      close();
+    }
+  });
+
+  // Simple focus trap inside mobile menu
+  function trapFocus() {
+    const focusables = panel.querySelectorAll('a, button');
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    function handler(e) {
+      if (e.key !== 'Tab') return;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+    panel.addEventListener('keydown', handler);
+    panel._trapHandler = handler;
+  }
+  function releaseTrap() {
+    if (panel && panel._trapHandler) {
+      panel.removeEventListener('keydown', panel._trapHandler);
+      delete panel._trapHandler;
+    }
+  }
+}
